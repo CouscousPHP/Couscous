@@ -67,7 +67,7 @@ class Git
     public function hasUncommittedChanges(string $directory): bool
     {
         $changes = $this->run($directory, "git diff-index --name-only HEAD");
-        return !(ctype_space($changes) || $changes = '');
+        return !(ctype_space($changes) || $changes == '');
     }
 
     private function run(string $directory, string $command): string
